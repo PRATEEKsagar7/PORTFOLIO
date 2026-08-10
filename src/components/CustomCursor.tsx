@@ -9,7 +9,7 @@ export const CustomCursor: React.FC = () => {
   const mouseY = useMotionValue(-100);
 
   // Snappy spring config for responsive cursor movement
-  const springConfig = { stiffness: 600, damping: 30 };
+  const springConfig = { stiffness: 700, damping: 35 };
   const swordX = useSpring(mouseX, springConfig);
   const swordY = useSpring(mouseY, springConfig);
 
@@ -44,19 +44,19 @@ export const CustomCursor: React.FC = () => {
   }, [mouseX, mouseY]);
 
   return (
-    <div className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block">
+    <div className="fixed top-0 left-0 pointer-events-none z-[99999] hidden md:block">
       <motion.div
-        className="w-6 h-6 -ml-1 -mt-1 select-none origin-top-left"
+        className="w-6 h-6 select-none origin-top-left"
         style={{
           x: swordX,
           y: swordY,
           filter: hovering 
             ? 'drop-shadow(0 0 8px #00f0ff) drop-shadow(0 0 12px #ffd500)' 
-            : 'drop-shadow(0 0 4px rgba(0, 240, 255, 0.5))',
+            : 'drop-shadow(0 0 4px rgba(0, 240, 255, 0.6))',
         }}
         animate={{
           scale: hovering ? 1.3 : 1,
-          rotate: hovering ? [-45, -20, -45] : -45,
+          rotate: hovering ? [-15, 15, -15] : 0,
         }}
         transition={{
           scale: { type: 'spring', stiffness: 500, damping: 22 },
@@ -65,7 +65,7 @@ export const CustomCursor: React.FC = () => {
             : { type: 'spring', stiffness: 400, damping: 25 }
         }}
       >
-        {/* Crisp 24px Minecraft Diamond Sword Cursor aligned to top-left tip */}
+        {/* Crisp Minecraft Diamond Sword Cursor (24px) pointing UP-LEFT (↖) */}
         <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full [image-rendering:pixelated]">
           {/* Blade Tip & Highlights */}
           <rect x="0" y="0" width="2" height="2" fill="#ffffff" />
