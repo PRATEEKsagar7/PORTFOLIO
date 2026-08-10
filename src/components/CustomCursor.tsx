@@ -8,10 +8,10 @@ export const CustomCursor: React.FC = () => {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // Springs for the lagging outer ring
-  const springConfig = { stiffness: 350, damping: 25 };
-  const ringX = useSpring(mouseX, springConfig);
-  const ringY = useSpring(mouseY, springConfig);
+  // Springs for the lagging Minecraft Pixel Sword
+  const springConfig = { stiffness: 400, damping: 22 };
+  const swordX = useSpring(mouseX, springConfig);
+  const swordY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
     const moveCursor = (e: MouseEvent) => {
@@ -45,7 +45,7 @@ export const CustomCursor: React.FC = () => {
 
   return (
     <>
-      {/* 1. Inner Core Point (Yellow, Instant Response - Centered with negative margin) */}
+      {/* 1. Precise Core Pointer Dot (Yellow Glow) */}
       <div className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block">
         <motion.div
           className="w-2.5 h-2.5 -ml-[5px] -mt-[5px] bg-[#ffd500] rounded-full shadow-[0_0_8px_#ffd500]"
@@ -56,19 +56,61 @@ export const CustomCursor: React.FC = () => {
         />
       </div>
 
-      {/* 2. Outer Lagging Ring (Matches Site Theme - Centered with negative margin) */}
+      {/* 2. Minecraft Diamond Pixel Sword (Spring Physics Trail + Enchantment Glow) */}
       <div className="fixed top-0 left-0 pointer-events-none z-[9998] hidden md:block">
         <motion.div
-          className="w-8 h-8 -ml-4 -mt-4 rounded-full border-2 border-[#ffd500]"
+          className="w-10 h-10 -ml-2 -mt-8 select-none"
           style={{
-            x: ringX,
-            y: ringY,
-            scale: hovering ? 1.6 : 1,
-            borderColor: hovering ? '#f97316' : '#ffd500',
-            backgroundColor: hovering ? 'rgba(255, 213, 0, 0.12)' : 'rgba(255, 213, 0, 0)',
+            x: swordX,
+            y: swordY,
+            filter: hovering 
+              ? 'drop-shadow(0 0 10px #00f0ff) drop-shadow(0 0 16px #ffd500)' 
+              : 'drop-shadow(0 0 6px rgba(0, 240, 255, 0.6))',
           }}
-          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-        />
+          animate={{
+            scale: hovering ? 1.4 : 1,
+            rotate: hovering ? [-35, -10, -45] : -35,
+          }}
+          transition={{
+            scale: { type: 'spring', stiffness: 400, damping: 20 },
+            rotate: hovering 
+              ? { repeat: Infinity, repeatType: 'reverse', duration: 0.25 }
+              : { type: 'spring', stiffness: 300, damping: 20 }
+          }}
+        >
+          {/* Authentic Minecraft Diamond Sword Pixel Art Vector */}
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full [image-rendering:pixelated]">
+            {/* Blade Tip & Edge Highlights (Minecraft Diamond Cyan) */}
+            <rect x="14" y="0" width="2" height="2" fill="#ffffff" />
+            <rect x="12" y="2" width="2" height="2" fill="#55ffff" />
+            <rect x="10" y="4" width="2" height="2" fill="#55ffff" />
+            <rect x="8" y="6" width="2" height="2" fill="#55ffff" />
+            <rect x="6" y="8" width="2" height="2" fill="#55ffff" />
+            
+            {/* Blade Inner Core & Dark Cyan Outline */}
+            <rect x="12" y="0" width="2" height="2" fill="#00aaaa" />
+            <rect x="14" y="2" width="2" height="2" fill="#00aaaa" />
+            <rect x="10" y="2" width="2" height="2" fill="#00ffff" />
+            <rect x="12" y="4" width="2" height="2" fill="#00aaaa" />
+            <rect x="8" y="4" width="2" height="2" fill="#00ffff" />
+            <rect x="10" y="6" width="2" height="2" fill="#00aaaa" />
+            <rect x="6" y="6" width="2" height="2" fill="#00ffff" />
+            <rect x="8" y="8" width="2" height="2" fill="#00aaaa" />
+            
+            {/* Crossguard (Iron / Dark Metal) */}
+            <rect x="4" y="8" width="2" height="2" fill="#4a5568" />
+            <rect x="6" y="10" width="2" height="2" fill="#2d3748" />
+            <rect x="8" y="10" width="2" height="2" fill="#4a5568" />
+            <rect x="10" y="8" width="2" height="2" fill="#2d3748" />
+            
+            {/* Handle / Hilt (Oak Wood Brown) */}
+            <rect x="4" y="10" width="2" height="2" fill="#8b4513" />
+            <rect x="2" y="12" width="2" height="2" fill="#5c2e0b" />
+            
+            {/* Pommel Gem Base */}
+            <rect x="0" y="14" width="2" height="2" fill="#00aaaa" />
+          </svg>
+        </motion.div>
       </div>
     </>
   );
