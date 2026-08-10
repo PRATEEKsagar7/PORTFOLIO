@@ -8,10 +8,10 @@ export const CustomCursor: React.FC = () => {
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // Snappy spring config for responsive cursor movement
-  const springConfig = { stiffness: 700, damping: 35 };
-  const swordX = useSpring(mouseX, springConfig);
-  const swordY = useSpring(mouseY, springConfig);
+  // Springs for the lagging outer ring
+  const springConfig = { stiffness: 350, damping: 25 };
+  const ringX = useSpring(mouseX, springConfig);
+  const ringY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
     const moveCursor = (e: MouseEvent) => {
@@ -44,60 +44,32 @@ export const CustomCursor: React.FC = () => {
   }, [mouseX, mouseY]);
 
   return (
-    <div className="fixed top-0 left-0 pointer-events-none z-[99999] hidden md:block">
-      <motion.div
-        className="w-6 h-6 select-none origin-top-left"
-        style={{
-          x: swordX,
-          y: swordY,
-          filter: hovering 
-            ? 'drop-shadow(0 0 8px #00f0ff) drop-shadow(0 0 12px #ffd500)' 
-            : 'drop-shadow(0 0 4px rgba(0, 240, 255, 0.6))',
-        }}
-        animate={{
-          scale: hovering ? 1.3 : 1,
-          rotate: hovering ? [-15, 15, -15] : 0,
-        }}
-        transition={{
-          scale: { type: 'spring', stiffness: 500, damping: 22 },
-          rotate: hovering 
-            ? { repeat: Infinity, repeatType: 'reverse', duration: 0.2 }
-            : { type: 'spring', stiffness: 400, damping: 25 }
-        }}
-      >
-        {/* Crisp Minecraft Diamond Sword Cursor (24px) pointing UP-LEFT (↖) */}
-        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full [image-rendering:pixelated]">
-          {/* Blade Tip & Highlights */}
-          <rect x="0" y="0" width="2" height="2" fill="#ffffff" />
-          <rect x="2" y="2" width="2" height="2" fill="#55ffff" />
-          <rect x="4" y="4" width="2" height="2" fill="#55ffff" />
-          <rect x="6" y="6" width="2" height="2" fill="#55ffff" />
-          <rect x="8" y="8" width="2" height="2" fill="#55ffff" />
-          
-          {/* Blade Body & Dark Cyan Edge */}
-          <rect x="2" y="0" width="2" height="2" fill="#00aaaa" />
-          <rect x="0" y="2" width="2" height="2" fill="#00aaaa" />
-          <rect x="4" y="2" width="2" height="2" fill="#00ffff" />
-          <rect x="2" y="4" width="2" height="2" fill="#00aaaa" />
-          <rect x="6" y="4" width="2" height="2" fill="#00ffff" />
-          <rect x="4" y="6" width="2" height="2" fill="#00aaaa" />
-          <rect x="8" y="6" width="2" height="2" fill="#00ffff" />
-          <rect x="6" y="8" width="2" height="2" fill="#00aaaa" />
-          
-          {/* Crossguard */}
-          <rect x="10" y="8" width="2" height="2" fill="#4a5568" />
-          <rect x="8" y="10" width="2" height="2" fill="#2d3748" />
-          <rect x="6" y="10" width="2" height="2" fill="#4a5568" />
-          <rect x="10" y="6" width="2" height="2" fill="#2d3748" />
-          
-          {/* Hilt / Handle */}
-          <rect x="10" y="10" width="2" height="2" fill="#8b4513" />
-          <rect x="12" y="12" width="2" height="2" fill="#5c2e0b" />
-          
-          {/* Pommel Gem */}
-          <rect x="14" y="14" width="2" height="2" fill="#00aaaa" />
-        </svg>
-      </motion.div>
-    </div>
+    <>
+      {/* 1. Inner Core Point (Yellow, Instant Response - Centered with negative margin) */}
+      <div className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block">
+        <motion.div
+          className="w-2.5 h-2.5 -ml-[5px] -mt-[5px] bg-[#ffd500] rounded-full shadow-[0_0_8px_#ffd500]"
+          style={{
+            x: mouseX,
+            y: mouseY,
+          }}
+        />
+      </div>
+
+      {/* 2. Outer Lagging Ring (Matches Site Theme - Centered with negative margin) */}
+      <div className="fixed top-0 left-0 pointer-events-none z-[9998] hidden md:block">
+        <motion.div
+          className="w-8 h-8 -ml-4 -mt-4 rounded-full border-2 border-[#ffd500]"
+          style={{
+            x: ringX,
+            y: ringY,
+            scale: hovering ? 1.6 : 1,
+            borderColor: hovering ? '#f97316' : '#ffd500',
+            backgroundColor: hovering ? 'rgba(255, 213, 0, 0.12)' : 'rgba(255, 213, 0, 0)',
+          }}
+          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+        />
+      </div>
+    </>
   );
 };
